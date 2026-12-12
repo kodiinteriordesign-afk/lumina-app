@@ -97,7 +97,8 @@
     }
     .hero-image {
       width: 100%;
-      height: min(76svh, 820px);
+      height: auto;
+      aspect-ratio: 3 / 4;
       object-fit: cover;
       object-position: center bottom;
       border: 1px solid var(--line);
@@ -174,7 +175,7 @@
       nav { justify-content: flex-start; }
       .hero { min-height: auto; }
       .hero, .works-grid, .craft-grid, .about, .service-list, .contact-grid { grid-template-columns: 1fr; }
-      .hero-image { height: 62svh; }
+      .hero-image { height: auto; aspect-ratio: 3 / 4; }
       .price-table { display: block; overflow-x: auto; white-space: nowrap; }
     }
     @media (prefers-reduced-motion: reduce) {
