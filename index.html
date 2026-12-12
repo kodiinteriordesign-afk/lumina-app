@@ -35,6 +35,10 @@
       "https://facebook.com/people/Lumin%C3%A9%C3%A9-Design/61596958076627/"
     ]
   }
+    document.addEventListener('keydown', function (event) {
+      var key = event.key.toLowerCase();
+      if ((event.metaKey || event.ctrlKey) && ['s', 'u', 'p'].includes(key)) event.preventDefault();
+    });
   </script>
   <style>
     :root {
@@ -186,6 +190,7 @@
       -webkit-user-select: none;
       pointer-events: none;
     }
+    @media print { img { visibility: hidden !important; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
