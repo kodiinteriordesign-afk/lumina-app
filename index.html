@@ -144,6 +144,79 @@
     .work-meta { color: var(--bronze); font-size: 0.72rem; letter-spacing: 0.24em; margin-bottom: 12px; }
     .work-card p { color: var(--muted); margin: 0 0 20px; }
     .text-link { font-size: 0.76rem; letter-spacing: 0.16em; text-underline-offset: 5px; }
+
+    .gallery { background: #F3EFE7; border-block: 1px solid var(--line); }
+    .gallery-spotlight, .gallery-card {
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: #FCFAF6;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: zoom-in;
+    }
+    .gallery-spotlight { display: block; margin-bottom: 22px; }
+    .gallery-frame { display: block; padding: clamp(10px, 2vw, 22px); background: #FCFAF6; }
+    .gallery-spotlight img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #EEE8DD;
+    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+      background: #EEE8DD;
+    }
+    .gallery-caption { display: block; padding: 18px 20px 20px; border-top: 1px solid var(--line); }
+    .gallery-caption strong { display: block; font-family: "Cormorant Garamond", "Noto Serif TC", serif; font-size: 1.18rem; font-weight: 400; letter-spacing: 0.05em; }
+    .gallery-caption span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+    .gallery-note { margin: 28px 0 0; color: var(--muted); font-size: 0.82rem; letter-spacing: 0.08em; }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 48px);
+      background: rgba(24, 22, 19, 0.92);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-panel {
+      width: min(1040px, 100%);
+      max-height: calc(100svh - 32px);
+      overflow: auto;
+      background: #FAF8F5;
+      border: 1px solid rgba(154, 131, 104, 0.55);
+      padding: clamp(14px, 3vw, 30px);
+    }
+    .lightbox-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-bottom: 18px; }
+    .lightbox-top h3 { margin: 0; }
+    .lightbox-close {
+      border: 1px solid var(--bronze);
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 13px;
+      font: inherit;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+    }
+    .lightbox-image-wrap { background: #EEE8DD; padding: clamp(8px, 2vw, 18px); }
+    .lightbox img { display: block; width: 100%; max-height: 68svh; object-fit: contain; }
+    .lightbox-copy { color: var(--muted); margin: 20px 0; }
+    .lightbox-note { color: var(--bronze); font-size: 0.82rem; letter-spacing: 0.06em; }
+    @media (max-width: 980px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     .craft { background: var(--surface); border-block: 1px solid var(--line); }
     .craft-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
     .craft-card { border-top: 1px solid var(--bronze); padding-top: 22px; }
@@ -194,7 +267,7 @@
       .site-header { align-items: flex-start; flex-direction: column; }
       nav { justify-content: flex-start; }
       .hero { min-height: auto; }
-      .hero, .works-grid, .craft-grid, .about, .service-list, .contact-grid { grid-template-columns: 1fr; }
+      .hero, .works-grid, .craft-grid, .about, .service-list, .contact-grid, .gallery-grid { grid-template-columns: 1fr; }
       .hero-image { height: auto; aspect-ratio: 3 / 4; }
       .price-table { display: block; overflow-x: auto; white-space: nowrap; }
     }
@@ -217,6 +290,7 @@
     <a class="brand" href="#top" aria-label="LUMINÉÉ DESIGN 首頁">LUMINÉÉ</a>
     <nav aria-label="主要導覽">
       <a href="#works">WORKS</a>
+      <a href="#gallery">GALLERY</a>
       <a href="#services">SERVICES</a>
       <a href="#about">ABOUT</a>
       <a href="#contact">CONTACT</a>
@@ -323,6 +397,46 @@
       </div>
     </section>
 
+
+    <section id="gallery" class="gallery" aria-labelledby="galleryTitle">
+      <div class="section-head">
+        <div class="eyebrow">LUMINÉÉ GALLERY</div>
+        <h2 id="galleryTitle">GALLERY｜光影典藏</h2>
+        <p>空間不止於尺度，更在於光影與留白。LUMINÉÉ 原創空間攝影與博物館級微噴裝裱，專為住宅項目量身配畫。</p>
+      </div>
+        <button type="button" class="gallery-spotlight" data-gallery-title="ART-013《暮光守望｜Twilight Sentinel》" data-gallery-description="暮色冷暖交界的一束微光，定格靜謐住宅的情緒溫度。" data-gallery-src="assets/gallery/gallery_01_art013_twilight_sentinel.webp" aria-label="放大鑑賞 ART-013《暮光守望｜Twilight Sentinel》">
+          <span class="gallery-frame"><img draggable="false" src="assets/gallery/gallery_01_art013_twilight_sentinel.webp" alt="ART-013《暮光守望｜Twilight Sentinel》，LUMINÉÉ GALLERY 原創作品" width="1200" height="896" loading="lazy"></span>
+          <span class="gallery-caption"><strong>ART-013《暮光守望｜Twilight Sentinel》</strong><span>暮色冷暖交界的一束微光，定格靜謐住宅的情緒溫度。</span></span>
+        </button>
+      <div class="gallery-grid">
+        <button type="button" class="gallery-card" data-gallery-title="ART-001《九龍幾何 I｜Kowloon Geometry I》" data-gallery-description="黑白建築幾何秩序，凝練香港高密度都市的結構張力。" data-gallery-src="assets/gallery/gallery_02_art001_kowloon_geometry.webp" aria-label="放大鑑賞 ART-001《九龍幾何 I｜Kowloon Geometry I》">
+          <span class="gallery-frame"><img draggable="false" src="assets/gallery/gallery_02_art001_kowloon_geometry.webp" alt="ART-001《九龍幾何 I｜Kowloon Geometry I》，LUMINÉÉ GALLERY 原創作品" width="896" height="1200" loading="lazy"></span>
+          <span class="gallery-caption"><strong>ART-001《九龍幾何 I｜Kowloon Geometry I》</strong><span>黑白建築幾何秩序，凝練香港高密度都市的結構張力。</span></span>
+        </button>
+        <button type="button" class="gallery-card" data-gallery-title="ART-007《維港天際｜Victoria Skyline》" data-gallery-description="垂直地標與海面留白，以建築視角詮釋現代都會氣度。" data-gallery-src="assets/gallery/gallery_03_art007_victoria_skyline.webp" aria-label="放大鑑賞 ART-007《維港天際｜Victoria Skyline》">
+          <span class="gallery-frame"><img draggable="false" src="assets/gallery/gallery_03_art007_victoria_skyline.webp" alt="ART-007《維港天際｜Victoria Skyline》，LUMINÉÉ GALLERY 原創作品" width="928" height="1152" loading="lazy"></span>
+          <span class="gallery-caption"><strong>ART-007《維港天際｜Victoria Skyline》</strong><span>垂直地標與海面留白，以建築視角詮釋現代都會氣度。</span></span>
+        </button>
+        <button type="button" class="gallery-card" data-gallery-title="ART-003《墨海遙山｜Ink Sea & Distant Peaks》" data-gallery-description="東方水墨青黛意境融入當代微水泥牆面，沉澱空間心緒。" data-gallery-src="assets/gallery/gallery_04_art003_ink_sea_peaks.webp" aria-label="放大鑑賞 ART-003《墨海遙山｜Ink Sea & Distant Peaks》">
+          <span class="gallery-frame"><img draggable="false" src="assets/gallery/gallery_04_art003_ink_sea_peaks.webp" alt="ART-003《墨海遙山｜Ink Sea & Distant Peaks》，LUMINÉÉ GALLERY 原創作品" width="928" height="1152" loading="lazy"></span>
+          <span class="gallery-caption"><strong>ART-003《墨海遙山｜Ink Sea & Distant Peaks》</strong><span>東方水墨青黛意境融入當代微水泥牆面，沉澱空間心緒。</span></span>
+        </button>
+        <button type="button" class="gallery-card" data-gallery-title="ART-002《琥珀谷橋｜Amber Valley Bridge》" data-gallery-description="溫潤琥珀大地色層次，與天然洞石及木皮肌理自然呼應。" data-gallery-src="assets/gallery/gallery_05_art002_amber_valley_bridge.webp" aria-label="放大鑑賞 ART-002《琥珀谷橋｜Amber Valley Bridge》">
+          <span class="gallery-frame"><img draggable="false" src="assets/gallery/gallery_05_art002_amber_valley_bridge.webp" alt="ART-002《琥珀谷橋｜Amber Valley Bridge》，LUMINÉÉ GALLERY 原創作品" width="928" height="1152" loading="lazy"></span>
+          <span class="gallery-caption"><strong>ART-002《琥珀谷橋｜Amber Valley Bridge》</strong><span>溫潤琥珀大地色層次，與天然洞石及木皮肌理自然呼應。</span></span>
+        </button>
+        <button type="button" class="gallery-card" data-gallery-title="ART-010《天際一線｜Horizon Line》" data-gallery-description="極簡克萊因藍與單一水平光痕，為靜奢空間注入純粹視覺焦點。" data-gallery-src="assets/gallery/gallery_06_art010_horizon_line.webp" aria-label="放大鑑賞 ART-010《天際一線｜Horizon Line》">
+          <span class="gallery-frame"><img draggable="false" src="assets/gallery/gallery_06_art010_horizon_line.webp" alt="ART-010《天際一線｜Horizon Line》，LUMINÉÉ GALLERY 原創作品" width="928" height="1152" loading="lazy"></span>
+          <span class="gallery-caption"><strong>ART-010《天際一線｜Horizon Line》</strong><span>極簡克萊因藍與單一水平光痕，為靜奢空間注入純粹視覺焦點。</span></span>
+        </button>
+        <button type="button" class="gallery-card" data-gallery-title="ART-011《藍幕飛影｜Azure Silhouette》" data-gallery-description="玻璃幕牆幾何與掠過長空的微影，捕捉建築與時間的對話。" data-gallery-src="assets/gallery/gallery_07_art011_azure_silhouette.webp" aria-label="放大鑑賞 ART-011《藍幕飛影｜Azure Silhouette》">
+          <span class="gallery-frame"><img draggable="false" src="assets/gallery/gallery_07_art011_azure_silhouette.webp" alt="ART-011《藍幕飛影｜Azure Silhouette》，LUMINÉÉ GALLERY 原創作品" width="928" height="1152" loading="lazy"></span>
+          <span class="gallery-caption"><strong>ART-011《藍幕飛影｜Azure Silhouette》</strong><span>玻璃幕牆幾何與掠過長空的微影，捕捉建築與時間的對話。</span></span>
+        </button>
+      </div>
+      <p class="gallery-note">僅供 LUMINÉÉ 室內設計項目專屬配畫／限量博物館級微噴裝裱，不作公開零售。</p>
+    </section>
+
     <section id="services" aria-labelledby="servicesTitle">
       <div class="section-head">
         <div class="eyebrow">SERVICES</div>
@@ -383,7 +497,58 @@
     </span>
   </footer>
 
+
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-panel">
+      <div class="lightbox-top">
+        <h3 id="lightboxTitle"></h3>
+        <button type="button" class="lightbox-close" id="lightboxClose">CLOSE</button>
+      </div>
+      <div class="lightbox-image-wrap"><img draggable="false" id="lightboxImage" src="" alt=""></div>
+      <p class="lightbox-copy" id="lightboxDescription"></p>
+      <p class="lightbox-note">僅供 LUMINÉÉ 室內設計項目專屬配畫／限量博物館級微噴裝裱，不作公開零售。</p>
+      <a class="button secondary" id="lightboxWhatsApp" href="https://wa.me/85247427736" target="_blank" rel="noopener noreferrer">WhatsApp 預約查詢</a>
+    </div>
+  </div>
+
   <script>
+
+    const lightbox = document.getElementById('galleryLightbox');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxDescription = document.getElementById('lightboxDescription');
+    const lightboxWhatsApp = document.getElementById('lightboxWhatsApp');
+    const lightboxClose = document.getElementById('lightboxClose');
+    let lastGalleryButton = null;
+    document.querySelectorAll('[data-gallery-src]').forEach((button) => {
+      button.addEventListener('click', () => {
+        lastGalleryButton = button;
+        lightboxTitle.textContent = button.dataset.galleryTitle;
+        lightboxDescription.textContent = button.dataset.galleryDescription;
+        lightboxImage.src = button.dataset.gallerySrc;
+        lightboxImage.alt = button.dataset.galleryTitle + '，LUMINÉÉ GALLERY 原創作品';
+        lightboxWhatsApp.href = 'https://wa.me/85247427736?text=' + encodeURIComponent('你好，我想查詢 LUMINÉÉ GALLERY 作品：' + button.dataset.galleryTitle + '。\n屋苑名稱：\n實用面積：\n初步需求：');
+        lightbox.hidden = false;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lightboxClose.focus();
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.hidden = true;
+      lightboxImage.removeAttribute('src');
+      document.body.style.overflow = '';
+      if (lastGalleryButton) lastGalleryButton.focus();
+    }
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+
     const copyButton = document.getElementById('copyEmail');
     const copyStatus = document.getElementById('copyStatus');
     copyButton.addEventListener('click', async () => {
@@ -397,7 +562,7 @@
   </script>
   <script>
     document.addEventListener('contextmenu', function (event) {
-      if (event.target.closest('img, .hero, .work-card')) event.preventDefault();
+      if (event.target.closest('img, .hero, .work-card, .gallery, .lightbox')) event.preventDefault();
     });
     document.addEventListener('dragstart', function (event) {
       if (event.target.closest('img')) event.preventDefault();
