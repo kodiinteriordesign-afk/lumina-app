@@ -28,7 +28,7 @@
     "@type": "Organization",
     "name": "LUMINÉÉ DESIGN",
     "url": "https://www.lumineedesign.com/",
-    "email": "Design@lumineedesign.com",
+    "email": "design@lumineedesign.com",
     "telephone": "+852 4742 7736",
     "sameAs": [
       "https://www.instagram.com/luminee.design/",
@@ -603,7 +603,7 @@
         <div>
           <p><strong>DESIGN STUDIO</strong><br>LUMINÉÉ DESIGN</p>
           <p><strong>WHATSAPP</strong><br><a href="https://wa.me/85247427736" target="_blank" rel="noopener noreferrer">+852 4742 7736</a></p>
-          <p><strong>EMAIL</strong><br><a href="mailto:Design@lumineedesign.com">Design@lumineedesign.com</a> <button type="button" id="copyEmail">一鍵複製</button></p>
+          <p><strong>EMAIL</strong><br><a href="mailto:design@lumineedesign.com">design@lumineedesign.com</a> <button type="button" id="copyEmail">一鍵複製</button></p>
           <p class="muted" id="copyStatus" aria-live="polite"></p>
         </div>
         <div>
@@ -683,7 +683,7 @@
     const copyStatus = document.getElementById('copyStatus');
     copyButton.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText('Design@lumineedesign.com');
+        await navigator.clipboard.writeText('design@lumineedesign.com');
         copyStatus.textContent = '電郵已複製。';
       } catch (error) {
         copyStatus.textContent = '未能自動複製，請手動複製電郵。';
