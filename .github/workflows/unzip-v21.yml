@@ -1,0 +1,44 @@
+name: Extract v2.1 WebP Assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/unzip-v21.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Extract WebP files and cleanup
+        run: |
+          python3 - << 'EOF'
+          import glob, os, zipfile, shutil
+
+          zips = glob.glob("assets/web/*.zip")
+          if not zips:
+              raise SystemExit("No zip file found in assets/web/")
+          zp = zips[0]
+          print("Extracting:", zp)
+          with zipfile.ZipFile(zp, "r") as z:
+              for info in z.infolist():
+                  if info.filename.startswith("assets_web/") and info.filename.endswith(".webp"):
+                      out_path = os.path.join("assets/web", os.path.basename(info.filename))
+                      with z.open(info) as src, open(out_path, "wb") as dst:
+                          shutil.copyfileobj(src, dst)
+                      print("Extracted:", out_path)
+          os.remove(zp)
+          print("Removed:", zp)
+          EOF
+          rm -f .github/workflows/unzip-v21.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: extract v2.1 WebP assets (case15-case18) and remove zip"
+          git push origin main
