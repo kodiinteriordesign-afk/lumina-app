@@ -147,6 +147,79 @@
       from { transform: scale(1); }
       to { transform: scale(1.04); }
     }
+    .hero-caption {
+      position: absolute;
+      left: clamp(16px, 2.8vw, 28px);
+      bottom: clamp(42px, 5vw, 50px);
+      z-index: 3;
+      margin: 0;
+      font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+      font-size: clamp(0.72rem, 1.1vw, 0.84rem);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: rgba(250, 248, 245, 0.78);
+      text-shadow: 0 1px 10px rgba(20, 18, 15, 0.35);
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    #works img { cursor: zoom-in; }
+    .work-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 4vw, 56px);
+      background: rgba(20, 18, 15, 0.94);
+    }
+    .work-lightbox.open { display: flex; }
+    .work-lightbox-close {
+      position: fixed;
+      top: clamp(16px, 3vw, 28px);
+      right: clamp(16px, 3vw, 28px);
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(250, 248, 245, 0.35);
+      background: transparent;
+      color: #FAF8F5;
+      cursor: pointer;
+      transition: border-color 0.25s ease, opacity 0.25s ease;
+    }
+    .work-lightbox-close:hover, .work-lightbox-close:focus-visible {
+      border-color: rgba(250, 248, 245, 0.9);
+    }
+    .work-lightbox-img {
+      display: block;
+      max-width: min(1400px, 92vw);
+      max-height: 82svh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .work-lightbox-caption {
+      margin: 18px 0 0;
+      color: rgba(250, 248, 245, 0.8);
+      font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+      font-size: 0.92rem;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      text-align: center;
+    }
+    .pricing-wrap { margin: 42px 0 34px; }
+    .pricing-head .eyebrow { margin-bottom: 10px; }
+    .pricing-head h3 { margin: 0 0 10px; font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+    .pricing-note { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .price-table th { width: 34%; }
+    @media (max-width: 720px) {
+      .price-table th, .price-table td { display: block; width: 100%; padding: 12px 14px; }
+      .price-table th { border-bottom: 0; padding-bottom: 4px; }
+      .price-table td { padding-top: 0; }
+    }
     .hero-indicators {
       position: absolute;
       left: 0;
@@ -188,7 +261,7 @@
     @media (prefers-reduced-motion: reduce) {
       .hero-slide { transition: none; transform: none; }
       .hero-slide.is-active { animation: none; transform: none; }
-      .hero-indicator::before { transition: none; }
+      .hero-indicator::before, .hero-caption { transition: none; }
     }
     .eyebrow { color: var(--bronze); font-size: 0.72rem; letter-spacing: 0.34em; margin-bottom: 24px; }
     h1, h2, h3 { font-family: "Cormorant Garamond", "Noto Serif TC", serif; font-weight: 400; line-height: 1.25; }
@@ -407,6 +480,7 @@
         <img draggable="false" class="hero-slide" src="assets/web/case15_doublecove_01_living.webp" alt="馬鞍山迎海星灣御海景客廳 3D 設計方案" width="1200" height="896" decoding="async">
         <img draggable="false" class="hero-slide" src="assets/web/case16_merton_01_living.webp" alt="堅尼地城泓都維港海景客廳 3D 設計方案" width="1200" height="896" decoding="async">
         <img draggable="false" class="hero-slide" src="assets/web/case17_chikung_01_living.webp" alt="鰂魚涌太古城齊宮閣客飯廳 3D 設計方案" width="1200" height="896" decoding="async">
+        <p class="hero-caption" id="heroCaption" aria-live="polite">01 / 06 · 海景客飯廳</p>
         <div class="hero-indicators" role="tablist" aria-label="切換精選作品圖片">
           <button type="button" class="hero-indicator" data-slide="0" aria-label="顯示第 1 張：海景客飯廳 3D 設計方案" aria-current="true"></button>
           <button type="button" class="hero-indicator" data-slide="1" aria-label="顯示第 2 張：黃埔花園客廳 3D 設計方案" aria-current="false"></button>
@@ -736,7 +810,38 @@
         <article><h3>施工圖及機電水電圖</h3><p>提供清晰圖紙，協助施工團隊準確落實設計。</p></article>
       </div>
       <a class="button" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E9%A0%90%E7%B4%84%E8%A8%AD%E8%A8%88%E8%AB%AE%E8%A9%A2%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">WhatsApp 預約設計諮詢</a>
-          <div id="workflow" class="workflow" aria-labelledby="workflowTitle">
+          <div class="pricing-wrap" aria-labelledby="pricingTitle">
+        <div class="pricing-head">
+          <div class="eyebrow">FEE GUIDE</div>
+          <h3 id="pricingTitle">純設計服務參考收費門檻</h3>
+          <p class="pricing-note">以下為純設計＋施工圖交付參考收費，不包裝修工程承接與現場監工。</p>
+        </div>
+        <table class="price-table">
+          <tbody>
+            <tr>
+              <th scope="row">400 平方呎或以下</th>
+              <td>HK$32,000（劃一全案收費）</td>
+            </tr>
+            <tr>
+              <th scope="row">401 至 700 平方呎</th>
+              <td>HK$120 / 平方呎</td>
+            </tr>
+            <tr>
+              <th scope="row">701 平方呎或以上（含 1,000 呎＋豪宅）</th>
+              <td>HK$150 / 平方呎</td>
+            </tr>
+            <tr>
+              <th scope="row">付款節奏</th>
+              <td>50% 簽約首期 / 30% 中期審核 / 20% 最終圖紙交付</td>
+            </tr>
+            <tr>
+              <th scope="row">單項顧問服務</th>
+              <td>平面佈局優化 HK$2,800 起｜3D 效果圖渲染 HK$1,200 / 張起（最低消費 HK$3,600）｜施工圖及機電圖 A 級 HK$15 / 呎起、B 級 HK$35 / 呎起</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="workflow" class="workflow" aria-labelledby="workflowTitle">
         <div class="section-head">
           <div class="eyebrow">WORKFLOW</div>
           <h3 id="workflowTitle">服務流程與責任邊界</h3>
@@ -819,6 +924,17 @@
   </footer>
 
 
+  <div class="work-lightbox" id="workLightbox" role="dialog" aria-modal="true" aria-label="作品圖片放大檢視" hidden>
+    <button type="button" class="work-lightbox-close" id="workLightboxClose" aria-label="關閉放大圖片">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" aria-hidden="true">
+        <line x1="5" y1="5" x2="19" y2="19"></line>
+        <line x1="19" y1="5" x2="5" y2="19"></line>
+      </svg>
+    </button>
+    <img draggable="false" class="work-lightbox-img" id="workLightboxImg" src="" alt="">
+    <p class="work-lightbox-caption" id="workLightboxCaption"></p>
+  </div>
+
   <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
     <div class="lightbox-panel">
       <div class="lightbox-top">
@@ -899,6 +1015,8 @@
       if (!carousel) return;
       var slides = carousel.querySelectorAll('.hero-slide');
       var indicators = carousel.querySelectorAll('.hero-indicator');
+      var heroCaption = document.getElementById('heroCaption');
+      var heroCaptions = ['01 / 06 · 海景客飯廳', '02 / 06 · 黃埔花園客廳', '03 / 06 · 海桃灣客廳', '04 / 06 · 迎海．星灣御', '05 / 06 · 堅尼地城泓都', '06 / 06 · 太古城齊宮閣'];
       if (slides.length < 2) return;
 
       var current = 0;
@@ -932,6 +1050,7 @@
         current = next;
         slides[current].classList.add('is-active');
         indicators[current].setAttribute('aria-current', 'true');
+        if (heroCaption && heroCaptions[current]) heroCaption.textContent = heroCaptions[current];
       }
 
       function stopAutoplay() {
@@ -1005,6 +1124,51 @@
       }
 
       startAutoplay();
+    })();
+  </script>
+  <script>
+    (function () {
+      var workLightbox = document.getElementById('workLightbox');
+      var workLightboxImg = document.getElementById('workLightboxImg');
+      var workLightboxCaption = document.getElementById('workLightboxCaption');
+      var workLightboxClose = document.getElementById('workLightboxClose');
+      if (!workLightbox || !workLightboxImg || !workLightboxClose) return;
+      var lastWorkImg = null;
+      function closeWorkLightbox() {
+        workLightbox.classList.remove('open');
+        workLightbox.hidden = true;
+        workLightboxImg.removeAttribute('src');
+        document.body.style.overflow = '';
+        if (lastWorkImg) lastWorkImg.focus();
+      }
+      document.querySelectorAll('#works img').forEach(function (img) {
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        var openImg = function () {
+          lastWorkImg = img;
+          workLightboxImg.src = img.currentSrc || img.getAttribute('src') || '';
+          workLightboxImg.alt = img.alt || '';
+          if (workLightboxCaption) workLightboxCaption.textContent = img.alt || '';
+          workLightbox.hidden = false;
+          workLightbox.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          workLightboxClose.focus();
+        };
+        img.addEventListener('click', openImg);
+        img.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openImg();
+          }
+        });
+      });
+      workLightboxClose.addEventListener('click', closeWorkLightbox);
+      workLightbox.addEventListener('click', function (event) {
+        if (event.target === workLightbox) closeWorkLightbox();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && workLightbox.classList.contains('open')) closeWorkLightbox();
+      });
     })();
   </script>
 </body>
