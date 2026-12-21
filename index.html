@@ -446,7 +446,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
-  </style>
+      .ba-module { margin: 0 0 clamp(32px, 4vw, 52px); } .ba-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin-bottom: 14px; } .ba-title { margin: 0; font-family: "Cormorant Garamond", "Noto Serif TC", serif; font-size: clamp(1.08rem, 1.8vw, 1.38rem); font-weight: 400; letter-spacing: 0.08em; color: var(--ink); } .ba-hint { margin: 0; font-size: 0.78rem; letter-spacing: 0.12em; color: var(--bronze); } .ba-compare { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 70svh; overflow: hidden; background: #EEE8DD; --pos: 50%; user-select: none; -webkit-user-select: none; touch-action: pan-y; border: 1px solid var(--line); } .ba-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; } .ba-before-wrap { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); z-index: 1; } .ba-divider { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 1px; background: #9A8368; transform: translateX(-0.5px); pointer-events: none; z-index: 3; } .ba-handle { position: absolute; top: 50%; left: var(--pos); width: 38px; height: 38px; border-radius: 50%; border: 1px solid #9A8368; background: rgba(250, 248, 245, 0.94); color: #9A8368; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 1px; transform: translate(-50%, -50%); pointer-events: none; z-index: 4; box-shadow: 0 4px 16px rgba(20, 18, 15, 0.14); } .ba-label { position: absolute; bottom: clamp(12px, 2vw, 20px); z-index: 2; padding: 5px 12px; font-size: 0.72rem; letter-spacing: 0.12em; color: #FAF8F5; background: rgba(20, 18, 15, 0.6); backdrop-filter: blur(6px); pointer-events: none; border: 1px solid rgba(250, 248, 245, 0.22); } .ba-label-before { left: clamp(12px, 2vw, 20px); } .ba-label-after { right: clamp(12px, 2vw, 20px); } .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 5; margin: 0; } .works-filters { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0 0 clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--line); padding-bottom: 10px; } .works-filter-btn { appearance: none; background: transparent; border: none; border-bottom: 1px solid transparent; padding: 6px 2px 10px; margin-bottom: -11px; font-family: inherit; font-size: 0.84rem; font-weight: 300; letter-spacing: 0.12em; color: var(--muted); cursor: pointer; transition: color 0.25s ease, border-color 0.25s ease; } .works-filter-btn:hover, .works-filter-btn:focus-visible { color: var(--ink); outline: none; } .works-filter-btn.is-active { color: var(--ink); border-bottom-color: #9A8368; font-weight: 400; } .work-card.is-hidden { display: none; } </style>
 </head>
 <body>
   <header class="site-header">
@@ -498,8 +498,8 @@
         <h2 id="worksTitle">香港屋苑代表作</h2>
         <p>以下為設計方案代表作。正式上架圖片採用已完成審核、帶 © LUMINÉÉ DESIGN 角標水印的純 3D 效果圖。</p>
       </div>
-      <div class="works-grid">
-        <article class="work-card">
+      <div class="ba-module" aria-label="翻新前後對比"><div class="ba-head"><h3 class="ba-title">比華利山 · 1,432 呎（38 年舊豪宅翻新對比）</h3><p class="ba-hint">左右拖拉滑桿比較翻新前後</p></div><div class="ba-compare" id="baCompare"><img draggable="false" class="ba-img" src="assets/web/case_lux01_beverlyhill_01_living.webp" alt="比華利山 1,432 呎翻新後客廳 3D 設計方案" loading="lazy"><div class="ba-before-wrap"><img draggable="false" class="ba-img" src="assets/web/case_lux01_beverlyhill_before.webp" alt="比華利山 1,432 呎翻新前原貌" loading="lazy"></div><span class="ba-label ba-label-before">Before｜翻新前</span><span class="ba-label ba-label-after">After｜翻新後</span><div class="ba-divider" aria-hidden="true"></div><div class="ba-handle" aria-hidden="true">&#8596;</div><input type="range" class="ba-range" id="baRange" min="0" max="100" value="50" aria-label="左右拖拉比較比華利山翻新前後"></div></div><div class="works-filters" role="group" aria-label="按實用面積篩選作品"><button type="button" class="works-filter-btn is-active" data-filter="all" aria-pressed="true">全部</button><button type="button" class="works-filter-btn" data-filter="luxury" aria-pressed="false">1,000 呎＋豪宅</button><button type="button" class="works-filter-btn" data-filter="standard" aria-pressed="false">400–800 呎精選</button></div><div class="works-grid"><article class="work-card" data-tier="luxury"><img draggable="false" class="work-main-image" src="assets/web/case_lux01_beverlyhill_01_living.webp" alt="跑馬地 比華利山客廳 3D 設計方案" loading="lazy"><div class="work-thumbs"><img draggable="false" src="assets/web/case_lux01_beverlyhill_02_dining.webp" alt="跑馬地 比華利山飯廳 3D 設計方案" loading="lazy"><img draggable="false" src="assets/web/case_lux01_beverlyhill_03_master.webp" alt="跑馬地 比華利山主人房 3D 設計方案" loading="lazy"></div><div class="work-body"><div class="work-meta">LUX 01｜1,432 SQ FT｜38 年舊豪宅翻新</div><h3>跑馬地 比華利山</h3><p>重塑 38 年老牌豪宅比例與光影秩序，保留弧形景觀採光優勢，以溫潤木皮、天然雲石與極簡收口轉化為耐看從容的靜奢私宅。</p><a class="text-link js-wa-lux" data-wa-estate="比華利山" href="#works" target="_blank" rel="noopener noreferrer">查詢類似單位</a></div></article><article class="work-card" data-tier="luxury"><img draggable="false" class="work-main-image" src="assets/web/case_lux02_midlevels_01_living.webp" alt="半山私宅（高對比靜奢方案）客廳 3D 設計方案" loading="lazy"><div class="work-thumbs"><img draggable="false" src="assets/web/case_lux02_midlevels_02_dining.webp" alt="半山私宅（高對比靜奢方案）飯廳 3D 設計方案" loading="lazy"><img draggable="false" src="assets/web/case_lux02_midlevels_03_master.webp" alt="半山私宅（高對比靜奢方案）主人房 3D 設計方案" loading="lazy"></div><div class="work-body"><div class="work-meta">LUX 02｜MID-LEVELS｜高對比深木＋深灰雲石</div><h3>半山私宅（高對比靜奢方案）</h3><p>以深煙燻歐洲胡桃木配搭深灰雲石電視主牆、古銅線條收口與 3000K 柔和間接光，演繹克制沉穩的現代豪宅氣度。</p><a class="text-link js-wa-lux" data-wa-estate="半山私宅" href="#works" target="_blank" rel="noopener noreferrer">查詢類似單位</a></div></article><article class="work-card" data-tier="luxury"><img draggable="false" class="work-main-image" src="assets/web/case_lux03_happyvalley_01_living.webp" alt="跑馬地 老牌豪宅客廳 3D 設計方案" loading="lazy"><div class="work-thumbs"><img draggable="false" src="assets/web/case_lux03_happyvalley_02_dining.webp" alt="跑馬地 老牌豪宅飯廳 3D 設計方案" loading="lazy"><img draggable="false" src="assets/web/case_lux03_happyvalley_03_master.webp" alt="跑馬地 老牌豪宅主人房 3D 設計方案" loading="lazy"></div><div class="work-body"><div class="work-meta">LUX 03｜1,280 SQ FT｜約 42 年樓齡重生</div><h3>跑馬地 老牌豪宅</h3><p>保留承重結構與實用梗廚格局，拉平 2.85m 天花整合幼身風口與柔和漫射光，以石灰質感與溫潤木色徹底擺脫老式壓迫感。</p><a class="text-link js-wa-lux" data-wa-estate="跑馬地老牌豪宅" href="#works" target="_blank" rel="noopener noreferrer">查詢類似單位</a></div></article>
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case01_whampoa_01_living.webp" alt="黃埔花園客廳 3D 設計方案" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case01_whampoa_02_dining_kitchen.webp" alt="黃埔花園餐廚空間 3D 設計方案" loading="lazy">
@@ -512,7 +512,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E9%BB%83%E5%9F%94%E8%8A%B1%E5%9C%92%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case02_harbourview_01_living.webp" alt="維港灣客廳 3D 設計方案" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case02_harbourview_02_kitchen.webp" alt="維港灣餐廚空間 3D 設計方案" loading="lazy">
@@ -525,7 +525,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E7%B6%AD%E6%B8%AF%E7%81%A3%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case03_telford_01_living.webp" alt="德福花園客廳 3D 設計方案" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case03_telford_02_dining_kitchen.webp" alt="德福花園餐廚空間 3D 設計方案" loading="lazy">
@@ -538,7 +538,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%BE%B7%E7%A6%8F%E8%8A%B1%E5%9C%92%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case04_florient_01_living.webp" alt="海桃灣客廳 3D 設計方案" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case04_florient_02_dining_kitchen.webp" alt="海桃灣餐廚空間 3D 設計方案" loading="lazy">
@@ -551,7 +551,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E6%B5%B7%E6%A1%83%E7%81%A3%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case05_oceanshores_01_living.webp" alt="調景嶺維景灣畔客廳 3D 設計方案" width="1200" height="1600" style="aspect-ratio: 1200 / 1600;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case05_oceanshores_02_dining.webp" alt="調景嶺維景灣畔餐廚／書房空間 3D 設計方案" width="1600" height="1200" style="aspect-ratio: 1600 / 1200;" loading="lazy">
@@ -564,7 +564,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E7%B6%AD%E6%99%AF%E7%81%A3%E7%95%94%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case06_parccity_01_living.webp" alt="荃灣全·城滙客廳 3D 設計方案" width="1200" height="1600" style="aspect-ratio: 1200 / 1600;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case06_parccity_02_dining_kitchen.webp" alt="荃灣全·城滙餐廚／書房空間 3D 設計方案" width="1600" height="1200" style="aspect-ratio: 1600 / 1200;" loading="lazy">
@@ -577,7 +577,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%85%A8%C2%B7%E5%9F%8E%E6%BB%99%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case07_kornhill_01_living.webp" alt="鰂魚涌康怡花園客廳 3D 設計方案" width="1200" height="1600" style="aspect-ratio: 1200 / 1600;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case07_kornhill_02_kitchen.webp" alt="鰂魚涌康怡花園餐廚／書房空間 3D 設計方案" width="1600" height="1200" style="aspect-ratio: 1600 / 1200;" loading="lazy">
@@ -590,7 +590,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%BA%B7%E6%80%A1%E8%8A%B1%E5%9C%92%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case08_paviliafarm_01_living.webp" alt="大圍柏傲莊 II客廳 3D 設計方案" width="896" height="1200" style="aspect-ratio: 896 / 1200;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case08_paviliafarm_02_kitchen.webp" alt="大圍柏傲莊 II餐廚／書房空間 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
@@ -603,7 +603,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E6%9F%8F%E5%82%B2%E8%8E%8A%20II%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case09_wingsii_01_living.webp" alt="將軍澳天晉 II客廳 3D 設計方案" width="896" height="1200" style="aspect-ratio: 896 / 1200;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case09_wingsii_02_dining.webp" alt="將軍澳天晉 II餐廚／書房空間 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
@@ -616,7 +616,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%A4%A9%E6%99%89%20II%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case10_longbeach_01_living.webp" alt="奧運浪澄灣客廳 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case10_longbeach_02_dining.webp" alt="奧運浪澄灣餐廚／書房空間 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
@@ -629,7 +629,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E6%B5%AA%E6%BE%84%E7%81%A3%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case11_kcity_01_living.webp" alt="啟德嘉匯客廳 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case11_kcity_02_kitchen_dining.webp" alt="啟德嘉匯餐廚／書房空間 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
@@ -642,7 +642,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%98%89%E5%8C%AF%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case12_taikooshing_01_living.webp" alt="太古城安盛台客廳 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case12_taikooshing_02_dining.webp" alt="太古城安盛台餐廚／書房空間 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
@@ -655,7 +655,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%AE%89%E7%9B%9B%E5%8F%B0%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case13_southhorizons_01_living.webp" alt="鴨脷洲海怡半島客廳 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case13_southhorizons_02_study.webp" alt="鴨脷洲海怡半島餐廚／書房空間 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
@@ -668,7 +668,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E6%B5%B7%E6%80%A1%E5%8D%8A%E5%B3%B6%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case14_manhattanhill_01_living.webp" alt="荔枝角曼克頓山客廳 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case14_manhattanhill_02_study.webp" alt="荔枝角曼克頓山餐廚／書房空間 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
@@ -681,7 +681,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E6%9B%BC%E5%85%8B%E9%A0%93%E5%B1%B1%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case15_doublecove_01_living.webp" alt="馬鞍山迎海星灣御海景客廳 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case15_doublecove_02_dining.webp" alt="馬鞍山迎海星灣御飯廳 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
@@ -694,7 +694,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E8%BF%8E%E6%B5%B7%E6%98%9F%E7%81%A3%E5%BE%A1%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case16_merton_01_living.webp" alt="堅尼地城泓都維港海景客廳 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case16_merton_02_dining.webp" alt="堅尼地城泓都飯廳與長虹玻璃隔屏 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
@@ -707,7 +707,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E6%B3%93%E9%83%BD%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case17_chikung_01_living.webp" alt="鰂魚涌太古城齊宮閣客飯廳 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case17_chikung_02_kitchen.webp" alt="鰂魚涌太古城齊宮閣開放式廚房中島 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
@@ -720,7 +720,7 @@
           <a class="text-link" href="https://wa.me/85247427736?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%BD%8A%E5%AE%AE%E9%96%A3%E9%A1%9E%E4%BC%BC%E5%96%AE%E4%BD%8D%E8%A8%AD%E8%A8%88%E3%80%82%0A%E5%B1%8B%E8%8B%91%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E5%AF%A6%E7%94%A8%E9%9D%A2%E7%A9%8D%EF%BC%9A%0A%E5%88%9D%E6%AD%A5%E6%94%B9%E9%80%A0%E9%9C%80%E6%B1%82%EF%BC%9A" target="_blank" rel="noopener noreferrer">查詢類似單位</a>
           </div>
         </article>
-        <article class="work-card">
+        <article class="work-card" data-tier="standard">
           <img draggable="false" class="work-main-image" src="assets/web/case18_sceneway_01_living.webp" alt="藍田匯景花園鑽石廳暖灰靜奢客廳 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
           <div class="work-thumbs">
             <img draggable="false" src="assets/web/case18_sceneway_02_study.webp" alt="藍田匯景花園飄窗書房 3D 設計方案" width="1200" height="896" style="aspect-ratio: 1200 / 896;" loading="lazy">
@@ -1141,7 +1141,7 @@
         document.body.style.overflow = '';
         if (lastWorkImg) lastWorkImg.focus();
       }
-      document.querySelectorAll('#works img').forEach(function (img) {
+      document.querySelectorAll('#works .work-card img').forEach(function (img) {
         img.setAttribute('tabindex', '0');
         img.setAttribute('role', 'button');
         var openImg = function () {
@@ -1171,5 +1171,8 @@
       });
     })();
   </script>
-</body>
+<script>(function(){var r=document.getElementById('baRange'),c=document.getElementById('baCompare');if(r&&c){var u=function(){c.style.setProperty('--pos',r.value+'%');};r.addEventListener('input',u);r.addEventListener('change',u);u();}var btns=document.querySelectorAll('.works-filter-btn'),cards=document.querySelectorAll('#works .work-card[data-tier]');btns.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-filter');btns.forEach(function(x){var on=x===b;x.classList.toggle('is-active',on);x.setAttribute('aria-pressed',on?'true':'false');});cards.forEach(function(card){var show=f==='all'||card.getAttribute('data-tier')===f;card.classList.toggle('is-hidden',!show);});});});var base=['https:','','wa.me','85247427736'].join('/');document.querySelectorAll('.js-wa-lux').forEach(function(a){var e=a.getAttribute('data-wa-estate')||'';a.href=base+'?text='+encodeURIComponent('你好，我想查詢'+e+'類似單位設計。
+屋苑名稱：
+實用面積：
+初步改造需求：');});})();</script></body>
 </html>
