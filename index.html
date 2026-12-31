@@ -1200,15 +1200,15 @@
           <h2 class="section-title">香港屋苑概念設計提案</h2>
           <p class="section-note">※ 本區全數為原創空間設計提案 3D 效果圖（非完工實景拍攝，窗外景觀僅作採光與氛圍示意）。按呎數或痛點篩選，點擊開啟詳情。</p>
         </div>
-        <div class="result-counter" id="resultCounter">顯示精選 6 / 22 個項目</div>
+        <div class="result-counter" id="resultCounter">顯示精選 6 / 25 個項目</div>
       </div>
 
       <div class="filter-panel">
         <div class="filter-row">
           <div class="size-tabs" id="sizeTabs" role="tablist" aria-label="呎數篩選">
-            <button class="size-tab active" data-size="all" role="tab">全部 <span class="count" id="cnt-all">22</span></button>
-            <button class="size-tab" data-size="1000+" role="tab">1,000+ 呎豪宅 <span class="count" id="cnt-1000+">4</span></button>
-            <button class="size-tab" data-size="600-900" role="tab">600–900 呎 <span class="count" id="cnt-600-900">5</span></button>
+            <button class="size-tab active" data-size="all" role="tab">全部 <span class="count" id="cnt-all">25</span></button>
+            <button class="size-tab" data-size="1000+" role="tab">1,000+ 呎豪宅 <span class="count" id="cnt-1000+">6</span></button>
+            <button class="size-tab" data-size="600-900" role="tab">600–999 呎 <span class="count" id="cnt-600-900">6</span></button>
             <button class="size-tab" data-size="400-600" role="tab">400–600 呎 <span class="count" id="cnt-400-600">13</span></button>
           </div>
           <button class="pain-chip" id="resetFiltersBtn" style="display:none;">重設篩選 ×</button>
@@ -1227,8 +1227,8 @@
       <div class="works-grid" id="worksGrid"></div>
 
       <div class="works-expand-wrap" id="expandWrap">
-        <button class="btn-expand" id="expandBtn">展開全部 22 個概念提案 ↓</button>
-        <div class="expand-hint" id="expandHint">點擊展開完整 22 個香港屋苑空間提案，或按上方呎數與戶型痛點篩選</div>
+        <button class="btn-expand" id="expandBtn">展開全部 25 個概念提案 ↓</button>
+        <div class="expand-hint" id="expandHint">點擊展開完整 25 個香港屋苑空間提案，或按上方呎數與戶型痛點篩選</div>
       </div>
     </section>
 
@@ -1469,7 +1469,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 LUMINÉÉ DESIGN. ALL RIGHTS RESERVED.</span>
+      <span>© 2027 LUMINÉÉ DESIGN. ALL RIGHTS RESERVED.</span>
       <span>全站視覺均為原創 3D 空間概念提案｜香港純室內設計</span>
     </div>
   </footer>
@@ -1506,6 +1506,42 @@
   <script>
     const CASES = [
       {
+        id: "case-25", code: "CASE 25", estate: "西半山寶翠園", sqft: 1111, sqftLabel: "1,111 呎",
+        layout: "鑽石廳救星・三房套", sizeGroup: "1000+", pains: ["鑽石廳", "老宅翻新"],
+        featured: true, image: "assets/web/case_lux11_belchers1111_01.jpg", tone: "warm",
+        summary: "化 1,111 呎鑽石廳斜角為空間畫框，以煙燻胡桃木門套、FENIX 啞灰櫃體與平直無主燈天花重塑靜奢秩序。",
+        spec: "鑽石廳斜角拉直・FENIX 超啞面櫃體・胡桃木框景",
+        slides: [
+          { type: "img", label: "鑽石廳客廳", src: "assets/web/case_lux11_belchers1111_01.jpg" },
+          { type: "img", label: "玄關與飯廳", src: "assets/web/case_lux11_belchers1111_02.jpg" },
+          { type: "img", label: "主人套房", src: "assets/web/case_lux11_belchers1111_03.jpg" }
+        ]
+      },
+      {
+        id: "case-24", code: "CASE 24", estate: "何文田君頤峰", sqft: 1321, sqftLabel: "1,321 呎",
+        layout: "靜謐畫廊・三房套", sizeGroup: "1000+", pains: ["老宅翻新", "長走廊"],
+        featured: true, image: "assets/web/case_lux10_parcpalais_01.jpg", tone: "warm",
+        summary: "以暖米灰意大利天然礦物灰泥配極窄古銅長虹玻璃書房，讓 1,321 呎豪宅沉澱出安靜如藝廊的居住節奏。",
+        spec: "意大利天然礦物灰泥・長虹玻璃書房・靜奢留白比例",
+        slides: [
+          { type: "img", label: "畫廊客飯廳", src: "assets/web/case_lux10_parcpalais_01.jpg" },
+          { type: "img", label: "飯廳與長虹玻璃書房", src: "assets/web/case_lux10_parcpalais_02.jpg" },
+          { type: "img", label: "主人套房", src: "assets/web/case_lux10_parcpalais_03.jpg" }
+        ]
+      },
+      {
+        id: "case-23", code: "CASE 23", estate: "太古城", sqft: 922, sqftLabel: "922 呎",
+        layout: "三房套・全拆重排", sizeGroup: "600-900", pains: ["老宅翻新", "長走廊"],
+        featured: true, image: "assets/web/case_lux09_taikoo922_01.jpg", tone: "warm",
+        summary: "嚴守主力結構零改動，全拆非承重間隔消滅舊式暗長廊，以半透長虹玻璃書房與連貫淺暖橡木重塑開揚樹景。",
+        spec: "消滅暗長廊・長虹玻璃虛牆・全屋連貫淺暖橡木地坪",
+        slides: [
+          { type: "img", label: "客飯廳樹景軸線", src: "assets/web/case_lux09_taikoo922_01.jpg" },
+          { type: "img", label: "飯廳與半開放廚房", src: "assets/web/case_lux09_taikoo922_02.jpg" },
+          { type: "img", label: "長虹玻璃書房", src: "assets/web/case_lux09_taikoo922_03.jpg" }
+        ]
+      },
+      {
         id: "case-19", code: "CASE 19", estate: "比華利山", sqft: 1432, sqftLabel: "1,432 呎",
         layout: "38 年舊豪宅翻新", sizeGroup: "1000+", pains: ["老宅翻新", "海景光影"],
         featured: true, image: "assets/web/case_lux01_beverlyhill_01_living.webp", tone: "warm",
@@ -1532,7 +1568,7 @@
       {
         id: "case-21", code: "CASE 21", estate: "貝沙灣", sqft: 1340, sqftLabel: "1,340 呎",
         layout: "南區海景大宅", sizeGroup: "1000+", pains: ["海景光影"],
-        featured: true, image: "assets/web/case_lux06_belair_01.jpg", tone: "cool",
+        featured: false, image: "assets/web/case_lux06_belair_01.jpg", tone: "cool",
         summary: "留白引入南區海光，以克制淺米牆板與天然木地板襯托開揚玻璃門海景。",
         spec: "大面積留白・天然橡木地板・弧形布藝家具",
         slides: [
@@ -1544,7 +1580,7 @@
       {
         id: "case-22", code: "CASE 22", estate: "渣甸山", sqft: 1420, sqftLabel: "1,420 呎",
         layout: "38 年大樑老宅", sizeGroup: "1000+", pains: ["老宅翻新", "長走廊"],
-        featured: true, image: "assets/web/case_lux08_jardine_01.jpg", tone: "warm",
+        featured: false, image: "assets/web/case_lux08_jardine_01.jpg", tone: "warm",
         summary: "化解 38 年老宅「大樑壓頂＋長走廊昏暗」，以溫潤木條子立面與無主燈層次重塑山景客廳。",
         spec: "大樑視覺柔化・溫潤木條子電視牆・2700K 漫射燈槽",
         slides: [
@@ -1568,7 +1604,7 @@
       {
         id: "case-04", code: "CASE 04", estate: "海桃灣", sqft: 774, sqftLabel: "774 呎",
         layout: "三房單位", sizeGroup: "600-900", pains: ["長走廊"],
-        featured: true, image: "assets/web/case04_florient_01_living.webp", tone: "cool",
+        featured: false, image: "assets/web/case04_florient_01_living.webp", tone: "cool",
         summary: "三房長走廊化解、自然光影軸線重塑，提升公共廳區與睡眠區之間的通透過渡。",
         spec: "長走廊借光・連貫隱形門・低飽和度灰調木石",
         slides: [
