@@ -1169,7 +1169,7 @@
         </p>
         <div class="hero-stats">
           <div>
-            <div class="stat-num" id="statTotalCases">26</div>
+            <div class="stat-num" id="statTotalCases">27</div>
             <div class="stat-label">原創 3D 概念提案</div>
           </div>
           <div>
@@ -1200,13 +1200,13 @@
           <h2 class="section-title">香港屋苑概念設計提案</h2>
           <p class="section-note">※ 本區全數為原創空間設計提案 3D 效果圖（非完工實景拍攝，窗外景觀僅作採光與氛圍示意）。按呎數或痛點篩選，點擊開啟詳情。</p>
         </div>
-        <div class="result-counter" id="resultCounter">顯示精選 6 / 26 個項目</div>
+        <div class="result-counter" id="resultCounter">顯示精選 6 / 27 個項目</div>
       </div>
 
       <div class="filter-panel">
         <div class="filter-row">
           <div class="size-tabs" id="sizeTabs" role="tablist" aria-label="呎數篩選">
-            <button class="size-tab active" data-size="all" role="tab">全部 <span class="count" id="cnt-all">26</span></button>
+            <button class="size-tab active" data-size="all" role="tab">全部 <span class="count" id="cnt-all">27</span></button>
             <button class="size-tab" data-size="1000+" role="tab">1,000+ 呎豪宅 <span class="count" id="cnt-1000+">6</span></button>
             <button class="size-tab" data-size="600-900" role="tab">600–999 呎 <span class="count" id="cnt-600-900">6</span></button>
             <button class="size-tab" data-size="400-600" role="tab">400–600 呎 <span class="count" id="cnt-400-600">13</span></button>
@@ -1227,8 +1227,8 @@
       <div class="works-grid" id="worksGrid"></div>
 
       <div class="works-expand-wrap" id="expandWrap">
-        <button class="btn-expand" id="expandBtn">展開全部 26 個概念提案 ↓</button>
-        <div class="expand-hint" id="expandHint">點擊展開完整 26 個香港屋苑空間提案，或按上方呎數與戶型痛點篩選</div>
+        <button class="btn-expand" id="expandBtn">展開全部 27 個概念提案 ↓</button>
+        <div class="expand-hint" id="expandHint">點擊展開完整 27 個香港屋苑空間提案，或按上方呎數與戶型痛點篩選</div>
       </div>
     </section>
 
@@ -1505,6 +1505,19 @@
 
   <script>
     const CASES = [
+      {
+        id: "case-27", code: "CASE 27", estate: "香港半山", sqft: 1380, sqftLabel: "1,380 呎",
+        layout: "弧線木雕・靜奢豪宅", sizeGroup: "1000+", pains: ["老宅翻新", "海景光影"],
+        featured: true, image: "assets/web/case_lux13_midlevels1380_01.jpg", tone: "warm",
+        summary: "把奢華藏進弧線與立體木雕裡。以柔化弧形燈槽天花、幾何圓弧胡桃木雕牆、曲面米白沙發與雲石中島吧台，勾勒從容且具雕塑感的半山大宅秩序。",
+        spec: "幾何圓弧胡桃木雕牆・弧形燈槽天花・曲角洞石主套與魚骨拼木地板",
+        slides: [
+          { type: "img", label: "弧線海山景客飯廳", src: "assets/web/case_lux13_midlevels1380_01.jpg" },
+          { type: "img", label: "立體胡桃木雕飯廳", src: "assets/web/case_lux13_midlevels1380_02.jpg" },
+          { type: "img", label: "框景會客起居角", src: "assets/web/case_lux13_midlevels1380_03.jpg" },
+          { type: "img", label: "弧面洞石主人套房", src: "assets/web/case_lux13_midlevels1380_04.jpg" }
+        ]
+      },
       {
         id: "case-26", code: "CASE 26", estate: "貝沙灣頂層特色戶", sqft: 2000, sqftLabel: "頂層大露台",
         layout: "海景大露台・日落私域", sizeGroup: "1000+", pains: ["海景光影", "老宅翻新"],
