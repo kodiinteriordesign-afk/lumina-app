@@ -1233,47 +1233,6 @@
 
 
 
-    <!-- Gallery (光影典藏) -->
-    <section class="section" id="gallery">
-      <div class="section-head">
-        <div>
-          <div class="section-eyebrow">GALLERY · 光影典藏</div>
-          <h2 class="section-title">香港建築與自然光影攝影</h2>
-          <p class="section-note">品牌主理人原創光影攝影系列，作為空間留白與明暗比例的靈感來源。</p>
-        </div>
-      </div>
-      <div class="gallery-strip" id="galleryGrid">
-        <article class="gallery-card" data-gimg="assets/gallery/gallery_01_art013_twilight_sentinel.webp" data-gtitle="ART-013《暮光守望｜Twilight Sentinel》">
-          <img src="assets/gallery/gallery_01_art013_twilight_sentinel.webp" alt="ART-013 暮光守望 Twilight Sentinel" loading="lazy" />
-          <div class="gallery-card-meta"><div class="gallery-card-code">ART-013</div><h3 class="gallery-card-title">暮光守望｜Twilight Sentinel</h3></div>
-        </article>
-        <article class="gallery-card" data-gimg="assets/gallery/gallery_02_art001_kowloon_geometry.webp" data-gtitle="ART-001《九龍幾何 I｜Kowloon Geometry I》">
-          <img src="assets/gallery/gallery_02_art001_kowloon_geometry.webp" alt="ART-001 九龍幾何 I Kowloon Geometry I" loading="lazy" />
-          <div class="gallery-card-meta"><div class="gallery-card-code">ART-001</div><h3 class="gallery-card-title">九龍幾何 I｜Kowloon Geometry I</h3></div>
-        </article>
-        <article class="gallery-card" data-gimg="assets/gallery/gallery_03_art007_victoria_skyline.webp" data-gtitle="ART-007《維港天際｜Victoria Skyline》">
-          <img src="assets/gallery/gallery_03_art007_victoria_skyline.webp" alt="ART-007 維港天際 Victoria Skyline" loading="lazy" />
-          <div class="gallery-card-meta"><div class="gallery-card-code">ART-007</div><h3 class="gallery-card-title">維港天際｜Victoria Skyline</h3></div>
-        </article>
-        <article class="gallery-card" data-gimg="assets/gallery/gallery_04_art003_ink_sea_peaks.webp" data-gtitle="ART-003《墨海遙山｜Ink Sea & Distant Peaks》">
-          <img src="assets/gallery/gallery_04_art003_ink_sea_peaks.webp" alt="ART-003 墨海遙山 Ink Sea and Distant Peaks" loading="lazy" />
-          <div class="gallery-card-meta"><div class="gallery-card-code">ART-003</div><h3 class="gallery-card-title">墨海遙山｜Ink Sea &amp; Distant Peaks</h3></div>
-        </article>
-        <article class="gallery-card" data-gimg="assets/gallery/gallery_05_art002_amber_valley_bridge.webp" data-gtitle="ART-002《琥珀谷橋｜Amber Valley Bridge》">
-          <img src="assets/gallery/gallery_05_art002_amber_valley_bridge.webp" alt="ART-002 琥珀谷橋 Amber Valley Bridge" loading="lazy" />
-          <div class="gallery-card-meta"><div class="gallery-card-code">ART-002</div><h3 class="gallery-card-title">琥珀谷橋｜Amber Valley Bridge</h3></div>
-        </article>
-        <article class="gallery-card" data-gimg="assets/gallery/gallery_06_art010_horizon_line.webp" data-gtitle="ART-010《天際一線｜Horizon Line》">
-          <img src="assets/gallery/gallery_06_art010_horizon_line.webp" alt="ART-010 天際一線 Horizon Line" loading="lazy" />
-          <div class="gallery-card-meta"><div class="gallery-card-code">ART-010</div><h3 class="gallery-card-title">天際一線｜Horizon Line</h3></div>
-        </article>
-        <article class="gallery-card" data-gimg="assets/gallery/gallery_07_art011_azure_silhouette.webp" data-gtitle="ART-011《藍幕飛影｜Azure Silhouette》">
-          <img src="assets/gallery/gallery_07_art011_azure_silhouette.webp" alt="ART-011 藍幕飛影 Azure Silhouette" loading="lazy" />
-          <div class="gallery-card-meta"><div class="gallery-card-code">ART-011</div><h3 class="gallery-card-title">藍幕飛影｜Azure Silhouette</h3></div>
-        </article>
-      </div>
-    </section>
-
     <!-- Services -->
     <section class="section" id="services">
       <div class="section-head">
@@ -2182,30 +2141,6 @@
       const msg = t.waTpl.replace("{name}", data.name).replace("{service}", data.service).replace("{estate}", data.estate).replace("{contact}", data.contact).replace("{pain}", painPart);
       copyText(msg, t.toastCopied);
       window.open("https://wa.me/85247427736?text=" + encodeURIComponent(msg), "_blank", "noopener");
-    });
-
-    // Gallery lightbox click
-    document.getElementById("galleryGrid").addEventListener("click", (e) => {
-      const card = e.target.closest(".gallery-card");
-      if (!card) return;
-      state.activeCase = {
-        code: "GALLERY",
-        estate: card.dataset.gtitle,
-        sqftLabel: "光影典藏",
-        pains: ["建築光影攝影"],
-        summary: "LUMINÉÉ DESIGN 原創香港建築與自然光影攝影系列。",
-        spec: "原創攝影典藏・空間留白比例參考",
-        slides: [{ type: "img", label: "作品全圖", src: card.dataset.gimg }]
-      };
-      state.slideIdx = 0;
-      document.getElementById("modalEyebrow").textContent = "GALLERY ｜ 光影典藏";
-      document.getElementById("modalTitle").textContent = card.dataset.gtitle;
-      document.getElementById("modalTags").innerHTML = `<span class="modal-tag">原創光影攝影</span>`;
-      document.getElementById("modalSummary").textContent = state.activeCase.summary;
-      document.getElementById("modalSpec").innerHTML = `<strong>系列說明：</strong>${state.activeCase.spec}`;
-      renderModalSlide();
-      caseModal.classList.add("open");
-      document.body.style.overflow = "hidden";
     });
 
     document.querySelectorAll(".btn-copy-small").forEach(btn => {
