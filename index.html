@@ -181,7 +181,7 @@
     }
     .hero:hover .hero-bg {
       transform: scale(1.035);
-    }
+    } @media (min-width: 769px) { .hero-bg { object-position: center center; } } @media (max-width: 768px) { .hero-bg { object-position: center 20%; } }
     .hero-scrim {
       position: absolute;
       inset: 0;
@@ -1036,7 +1036,7 @@
   <main id="top">
     <!-- Monumental Full-Bleed Architectural Hero -->
     <section class="hero">
-      <img class="hero-bg" draggable="false" src="assets/web/hero_signature_2027.jpg" alt="LUMINÉÉ DESIGN 半山豪宅客廳空間概念" />
+      <picture><source media="(min-width: 769px)" srcset="assets/web/hero_signature_2027_desktop.jpg" /><img class="hero-bg" draggable="false" src="assets/web/hero_signature_2027.jpg" alt="LUMINÉÉ DESIGN 半山豪宅客廳空間概念" /></picture>
       <div class="hero-scrim"></div>
       <div class="hero-minimal-bar">
         <a href="#works" class="hero-scroll-cue" id="heroScrollCue">探索作品 ↓</a>
