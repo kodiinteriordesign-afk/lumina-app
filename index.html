@@ -879,12 +879,12 @@
       align-items: center;
       justify-content: center;
       min-height: 420px;
-      touch-action: pan-y;
+      overflow: hidden; touch-action: pan-y;
     }
     .modal-media img {
       width: 100%;
       height: 100%;
-      max-height: 82vh;
+      max-height: 82vh; will-change: transform, opacity;
       object-fit: cover;
     }
     .modal-nav-btn {
@@ -1019,7 +1019,7 @@
       z-index: 3;
     }
     .modal-stage {
-      touch-action: pan-y;
+      overflow: hidden; touch-action: pan-y;
     }
   </style>
 </head>
@@ -1739,7 +1739,7 @@
       document.getElementById("slideCounter").textContent = `${slideIdx + 1} / ${activeCase.slides.length} · ${sLabel}`;
       const multi = activeCase.slides.length > 1;
       document.getElementById("modalPrev").style.display = multi ? "flex" : "none";
-      document.getElementById("modalNext").style.display = multi ? "flex" : "none";
+      document.getElementById("modalNext").style.display = multi ? "flex" : "none"; if (multi) { const _pc = window.__luminaPreload || (window.__luminaPreload = new Set()); [((slideIdx - 1 + activeCase.slides.length) % activeCase.slides.length), ((slideIdx + 1) % activeCase.slides.length)].forEach((i) => { const u = activeCase.slides[i] && activeCase.slides[i].src; if (u && !_pc.has(u)) { _pc.add(u); const im = new Image(); im.src = u; } }); }
     }
 
     function openCase(id) {
@@ -1786,36 +1786,7 @@
     });
     // Mobile touch swipe navigation for lightbox photos
     const modalStage = document.querySelector(".modal-stage, .modal-media");
-    if (modalStage) {
-      let touchStartX = 0;
-      let touchStartY = 0;
-      let isSwiping = false;
-      modalStage.addEventListener("touchstart", (e) => {
-        if (!modal.classList.contains("open") || !activeCase || activeCase.slides.length <= 1) {
-          isSwiping = false;
-          return;
-        }
-        if (!e.touches || e.touches.length !== 1) {
-          isSwiping = false;
-          return;
-        }
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        isSwiping = true;
-      }, { passive: true });
-      modalStage.addEventListener("touchend", (e) => {
-        if (!isSwiping) return;
-        isSwiping = false;
-        if (!modal.classList.contains("open") || !activeCase || activeCase.slides.length <= 1) return;
-        if (!e.changedTouches || !e.changedTouches.length) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) {
-          if (dx < 0) document.getElementById("modalNext").click();
-          else document.getElementById("modalPrev").click();
-        }
-      }, { passive: true });
-    }
+    if (modalStage) { const modalImgEl = document.getElementById("modalImg"); let touchStartX = 0, touchStartY = 0, touchStartTime = 0, dragAxis = null, lastDx = 0, isSwiping = false, isAnimating = false, swipeTimer = null; const clearImgStyles = () => { if (!modalImgEl) return; modalImgEl.style.transition = ""; modalImgEl.style.transform = ""; modalImgEl.style.opacity = ""; }; const resetSwipe = () => { isSwiping = false; dragAxis = null; lastDx = 0; }; const springBack = () => { if (!modalImgEl) return; isAnimating = true; modalImgEl.style.transition = "transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease"; modalImgEl.style.transform = "translate3d(0, 0, 0)"; modalImgEl.style.opacity = "1"; clearTimeout(swipeTimer); swipeTimer = setTimeout(() => { clearImgStyles(); isAnimating = false; }, 270); }; const slideTo = (dir) => { if (!modalImgEl || !activeCase || activeCase.slides.length <= 1) { springBack(); return; } isAnimating = true; const exitX = dir > 0 ? -40 : 40; const enterX = dir > 0 ? 30 : -30; modalImgEl.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease"; modalImgEl.style.transform = "translate3d(" + exitX + "%, 0, 0)"; modalImgEl.style.opacity = "0"; clearTimeout(swipeTimer); swipeTimer = setTimeout(() => { if (dir > 0) document.getElementById("modalNext").click(); else document.getElementById("modalPrev").click(); modalImgEl.style.transition = "none"; modalImgEl.style.transform = "translate3d(" + enterX + "%, 0, 0)"; modalImgEl.style.opacity = "0.2"; requestAnimationFrame(() => { requestAnimationFrame(() => { modalImgEl.style.transition = "transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease"; modalImgEl.style.transform = "translate3d(0, 0, 0)"; modalImgEl.style.opacity = "1"; swipeTimer = setTimeout(() => { clearImgStyles(); isAnimating = false; }, 270); }); }); }, 200); }; modalStage.addEventListener("touchstart", (e) => { if (!modal.classList.contains("open") || !activeCase || isAnimating) { resetSwipe(); return; } if (!e.touches || e.touches.length !== 1) { resetSwipe(); return; } touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; touchStartTime = Date.now(); dragAxis = null; lastDx = 0; isSwiping = true; }, { passive: true }); modalStage.addEventListener("touchmove", (e) => { if (!isSwiping || isAnimating || !modal.classList.contains("open") || !activeCase || !modalImgEl) return; if (!e.touches || e.touches.length !== 1) { resetSwipe(); springBack(); return; } const dx = e.touches[0].clientX - touchStartX; const dy = e.touches[0].clientY - touchStartY; if (dragAxis === null) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; dragAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y"; } if (dragAxis === "y") return; if (e.cancelable) e.preventDefault(); lastDx = dx; const isSingle = activeCase.slides.length <= 1; const renderDx = isSingle ? dx * 0.25 : dx; const stageW = Math.max(1, modalStage.clientWidth || window.innerWidth || 360); modalImgEl.style.transition = "none"; modalImgEl.style.transform = "translate3d(" + renderDx + "px, 0, 0)"; modalImgEl.style.opacity = isSingle ? "1" : String(Math.max(0.65, 1 - Math.abs(dx) / (stageW * 1.8))); }, { passive: false }); const onTouchEnd = (e) => { if (!isSwiping) return; const axis = dragAxis; const dx = (e.changedTouches && e.changedTouches.length) ? (e.changedTouches[0].clientX - touchStartX) : lastDx; const elapsed = Math.max(1, Date.now() - touchStartTime); const velocity = Math.abs(dx) / elapsed; resetSwipe(); if (axis !== "x" || isAnimating || !modal.classList.contains("open") || !activeCase) return; const isQuickFlick = velocity >= 0.45 && Math.abs(dx) >= 24; if (e.type === "touchcancel" || activeCase.slides.length <= 1 || (Math.abs(dx) < 50 && !isQuickFlick)) { springBack(); return; } slideTo(dx < 0 ? 1 : -1); }; modalStage.addEventListener("touchend", onTouchEnd, { passive: true }); modalStage.addEventListener("touchcancel", onTouchEnd, { passive: true }); }
 
     // Toast + Copy
     let toastTimer = null;
