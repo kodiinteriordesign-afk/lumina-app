@@ -879,6 +879,7 @@
       align-items: center;
       justify-content: center;
       min-height: 420px;
+      touch-action: pan-y;
     }
     .modal-media img {
       width: 100%;
@@ -1016,6 +1017,9 @@
     .modal-stage .modal-nav,
     .modal-stage .slide-counter {
       z-index: 3;
+    }
+    .modal-stage {
+      touch-action: pan-y;
     }
   </style>
 </head>
@@ -1780,6 +1784,38 @@
       if (e.key === "ArrowLeft") document.getElementById("modalPrev").click();
       if (e.key === "ArrowRight") document.getElementById("modalNext").click();
     });
+    // Mobile touch swipe navigation for lightbox photos
+    const modalStage = document.querySelector(".modal-stage, .modal-media");
+    if (modalStage) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let isSwiping = false;
+      modalStage.addEventListener("touchstart", (e) => {
+        if (!modal.classList.contains("open") || !activeCase || activeCase.slides.length <= 1) {
+          isSwiping = false;
+          return;
+        }
+        if (!e.touches || e.touches.length !== 1) {
+          isSwiping = false;
+          return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isSwiping = true;
+      }, { passive: true });
+      modalStage.addEventListener("touchend", (e) => {
+        if (!isSwiping) return;
+        isSwiping = false;
+        if (!modal.classList.contains("open") || !activeCase || activeCase.slides.length <= 1) return;
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) document.getElementById("modalNext").click();
+          else document.getElementById("modalPrev").click();
+        }
+      }, { passive: true });
+    }
 
     // Toast + Copy
     let toastTimer = null;
